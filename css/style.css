@@ -787,7 +787,6 @@ button {
   color: var(--gold-400);
 }
 
-
 .recebimento {
   margin-top: 14px;
 }
@@ -867,7 +866,6 @@ button {
   color: var(--text-dark);
 }
 
-
 .legenda {
   display: flex;
   flex-direction: column;
@@ -901,7 +899,6 @@ button {
 .caption-titulo span {
   color: var(--text-muted);
 }
-
 
 .ranking-lista {
   display: flex;
@@ -943,7 +940,6 @@ button {
   border-radius: 4px;
   background: var(--chart-navy);
 }
-
 
 .semana-colunas {
   display: grid;
@@ -1001,12 +997,12 @@ button {
   html, body { font-size: 16px; }
 }
 
-
 /* ================= Formulário de serviço =================
    Todos os campos seguem o mesmo padrão: rótulo pequeno em cima, caixa branca
    de 46px com ícone à esquerda, borda suave e destaque azul no foco. */
 
-#form-registro {
+#form-registro,
+#form-checklist {
   --campo-altura: 46px;
   --campo-raio: 12px;
   --campo-borda: #dfe5ee;
@@ -1082,10 +1078,15 @@ button {
 }
 
 #form-registro .f-caixa input,
+#form-checklist .f-caixa input,
 #form-registro .f-caixa select,
+#form-checklist .f-caixa select,
 #form-registro .f-caixa textarea,
+#form-checklist .f-caixa textarea,
 #form-registro .rota-trecho input,
-#form-registro .placa-mercosul input {
+#form-checklist .rota-trecho input,
+#form-registro .placa-mercosul input,
+#form-checklist .placa-mercosul input {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
@@ -1098,7 +1099,8 @@ button {
   color: var(--text-dark);
 }
 
-#form-registro .f-caixa select {
+#form-registro .f-caixa select,
+#form-checklist .f-caixa select {
   -webkit-appearance: none;
   appearance: none;
   padding-right: 30px;
@@ -1108,12 +1110,15 @@ button {
   background-position: right 12px center;
 }
 
-#form-registro .f-caixa input[type="date"] {
+#form-registro .f-caixa input[type="date"],
+#form-checklist .f-caixa input[type="date"] {
   min-height: 0;
 }
 
 #form-registro input::placeholder,
-#form-registro textarea::placeholder {
+#form-checklist input::placeholder,
+#form-registro textarea::placeholder,
+#form-checklist textarea::placeholder {
   color: #9aa6b6;
 }
 
@@ -1125,7 +1130,8 @@ button {
   margin-top: 13px;
 }
 
-#form-registro .f-caixa textarea {
+#form-registro .f-caixa textarea,
+#form-checklist .f-caixa textarea {
   resize: none;
   min-height: 44px;
   line-height: 1.35;
@@ -1188,13 +1194,15 @@ button {
   border-top: 1px solid var(--line);
 }
 
-#form-registro .rota-trecho input {
+#form-registro .rota-trecho input,
+#form-checklist .rota-trecho input {
   flex: 1 1 0;
   padding-left: 2px;
   min-height: 44px;
 }
 
-#form-registro .rota-trecho input.rota-num {
+#form-registro .rota-trecho input.rota-num,
+#form-checklist .rota-trecho input.rota-num {
   flex: 0 0 64px;
   text-align: center;
   padding: 10px 6px;
@@ -1225,7 +1233,8 @@ button {
   color: var(--text-muted);
 }
 
-#form-registro .rota-trecho-base input {
+#form-registro .rota-trecho-base input,
+#form-checklist .rota-trecho-base input {
   font-size: 15px;
 }
 
@@ -1246,18 +1255,21 @@ button {
   accent-color: var(--navy-700);
 }
 
-#form-registro .rota-distancia {
+#form-registro .rota-distancia,
+#form-checklist .rota-distancia {
   margin: 0;
 }
 
-#form-registro .rota-distancia .btn-secondary {
+#form-registro .rota-distancia .btn-secondary,
+#form-checklist .rota-distancia .btn-secondary {
   margin-top: 0;
   padding: 9px;
   font-size: 15px;
   border-radius: var(--campo-raio);
 }
 
-#form-registro .rota-distancia-resultado {
+#form-registro .rota-distancia-resultado,
+#form-checklist .rota-distancia-resultado {
   border-radius: var(--campo-raio);
   font-size: 14px;
 }
@@ -1291,7 +1303,8 @@ button {
   text-align: center;
 }
 
-#form-registro .placa-mercosul input {
+#form-registro .placa-mercosul input,
+#form-checklist .placa-mercosul input {
   flex: 1 1 auto;
   padding: 0 8px;
   text-align: center;
@@ -1395,14 +1408,18 @@ button {
 }
 
 #form-registro .btn-primary,
+#form-checklist .btn-primary,
 #form-registro .btn-secondary,
-#form-registro .btn-danger {
+#form-checklist .btn-secondary,
+#form-registro .btn-danger,
+#form-checklist .btn-danger {
   margin-top: 0;
   min-height: 48px;
   border-radius: var(--campo-raio);
 }
 
-#form-registro .btn-primary {
+#form-registro .btn-primary,
+#form-checklist .btn-primary {
   box-shadow: 0 4px 12px rgba(198, 154, 61, 0.35);
 }
 
@@ -1451,11 +1468,9 @@ button {
   padding: 14px 14px 12px;
 }
 
-
 .hero-valor {
   font-size: 30px;
 }
-
 
 .recebimento {
   margin-top: 10px;
@@ -1493,7 +1508,6 @@ button {
   text-overflow: ellipsis;
 }
 
-
 .dashboard-grafico,
 .dashboard-ranking,
 .dashboard-semana {
@@ -1526,7 +1540,6 @@ button {
   margin: 4px 0 3px;
 }
 
-
 /* Dashboard limpo: só os números necessários */
 .caption-titulo {
   align-items: baseline;
@@ -1549,4 +1562,1027 @@ button {
 .legenda {
   flex-direction: row;
   gap: 12px;
+}
+
+/* Seção de clientes dentro de Config. */
+.config-secao {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.config-secao-titulo {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ================= Checklist =================
+   Layout enxuto para celular: campos de 42px, pouco espaço entre blocos e
+   vários campos curtos dividindo a mesma linha. */
+
+#form-checklist {
+  --campo-altura: 42px;
+  gap: 8px;
+}
+
+#form-checklist .f-rotulo {
+  margin-bottom: 3px;
+  font-size: 10.5px;
+}
+
+/* Campos sem ícone: o texto começa mais perto da borda */
+#form-checklist .f-caixa > input:first-child,
+#form-checklist .f-caixa > textarea:first-child {
+  padding-left: 12px;
+}
+
+#form-checklist .placa-mercosul input {
+  font-size: 17px;
+}
+
+#checklistListaArea .btn-primary {
+  margin: 0 0 12px;
+  box-shadow: 0 4px 12px rgba(198, 154, 61, 0.35);
+}
+
+/* Título de seção: nome + linha fina, sem bloco extra de espaço */
+.ck-secao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 -2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-800);
+}
+
+.ck-secao::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+
+.ck-secao small {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.ck-secao:first-of-type {
+  margin-top: 0;
+}
+
+/* Grade de 3 colunas para campos curtos (placa+ano, marca/modelo/cor, data+hora) */
+.ck-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ck-col-2 {
+  grid-column: span 2;
+}
+
+/* Botões de opção lado a lado (proprietário) */
+.ck-segmentado {
+  display: flex;
+  gap: 6px;
+}
+
+.ck-segmentado label {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ck-segmentado input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ck-segmentado span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 6px;
+  background: var(--bg-white);
+  border: 1.5px solid #dfe5ee;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.ck-segmentado input:checked + span {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+
+.ck-segmentado input:focus-visible + span {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+/* Combustível (medidor) e pneus lado a lado, com a mesma altura */
+.ck-grid-comb-pneus {
+  align-items: stretch;
+}
+
+.ck-campo-medidor {
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-campo-medidor .f-rotulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ck-medidor-valor {
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--navy-900);
+}
+
+.ck-medidor-valor.reserva {
+  color: var(--danger);
+}
+
+.ck-medidor {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 4px;
+  background: var(--bg-white);
+  border: 1.5px solid #dfe5ee;
+  border-radius: 12px;
+}
+
+.ck-medidor svg {
+  display: block;
+  width: 100%;
+  max-height: 104px;
+  touch-action: none; /* o arraste do ponteiro não rola a página */
+  cursor: grab;
+  outline: none;
+}
+
+.ck-medidor svg.arrastando {
+  cursor: grabbing;
+}
+
+.ck-medidor svg:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.ck-medidor-arco,
+.ck-medidor-nivel {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.ck-medidor-arco {
+  stroke: #e2e7ee;
+}
+
+.ck-medidor-nivel {
+  stroke: var(--gold-500);
+  stroke-dasharray: 50 100;
+  transition: stroke .2s;
+}
+
+.ck-medidor-nivel.reserva {
+  stroke: var(--danger);
+}
+
+.ck-medidor-marcas line {
+  stroke: var(--navy-800);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ck-medidor-textos text {
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--text-muted);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.ck-medidor-textos .ck-medidor-r {
+  fill: var(--danger);
+}
+
+.ck-medidor-ponteiro {
+  transform-box: view-box;
+  transform-origin: 100px 105px;
+  transform: rotate(0deg);
+}
+
+.ck-medidor-ponteiro polygon {
+  fill: var(--navy-900);
+}
+
+.ck-medidor-eixo {
+  fill: var(--navy-900);
+}
+
+/* Pneus: lista vertical de opções */
+.ck-lista-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ck-lista-opcoes input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ck-lista-opcoes span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--bg-white);
+  border: 1.5px solid #dfe5ee;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+
+.ck-lista-opcoes span::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #c3ccd9;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ck-lista-opcoes input:checked + span {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+
+.ck-lista-opcoes input:checked + span::before {
+  border-color: var(--gold-500);
+  background: var(--gold-500);
+  box-shadow: inset 0 0 0 3px var(--navy-900);
+}
+
+.ck-lista-opcoes input:focus-visible + span {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+.ck-erro .ck-lista-opcoes span,
+.ck-erro .ck-medidor {
+  border-color: var(--danger);
+}
+
+/* Fotos obrigatórias: 3 por linha (5 fotos = 2 linhas curtas) */
+.ck-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ck-foto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 4px;
+  background: var(--bg-white);
+  border: 1.5px dashed #c3ccd9;
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.ck-foto input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ck-foto .icon {
+  width: 22px;
+  height: 22px;
+  stroke: var(--gold-500);
+}
+
+.ck-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ck-foto.tem-foto {
+  border-style: solid;
+  border-color: #2e9e5b;
+}
+
+.ck-foto .ck-foto-rotulo {
+  position: relative;
+  z-index: 1;
+}
+
+.ck-foto.tem-foto .ck-foto-rotulo {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(5, 11, 22, 0.72);
+  color: #fff;
+  font-size: 10.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ck-foto.tem-foto .icon {
+  display: none;
+}
+
+/* Destaque de campo com erro na validação */
+.ck-erro .f-caixa,
+.ck-erro .placa-mercosul,
+.ck-erro .ck-segmentado span,
+.ck-fotos.ck-erro .ck-foto:not(.tem-foto) {
+  border-color: var(--danger);
+}
+
+/* Miniaturas nos cards da lista */
+.ck-miniaturas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.ck-miniaturas span {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: #e2e7ee center / cover no-repeat;
+}
+
+/* Checklist: chave "Proprietário" ao lado do nome */
+.ck-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--campo-altura);
+  padding: 0 10px;
+  background: var(--bg-white);
+  border: 1.5px solid #dfe5ee;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ck-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ck-switch .switch-trilho {
+  flex: 0 0 auto;
+  background: #c3ccd9;
+}
+
+.ck-switch input:checked + .switch-trilho {
+  background: #2e9e5b;
+}
+
+.ck-switch input:checked + .switch-trilho .switch-bolinha {
+  transform: translateX(18px);
+}
+
+.ck-switch input:focus-visible + .switch-trilho {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}
+
+.ck-switch-texto {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.ck-switch-texto::after {
+  content: attr(data-nao);
+}
+
+.ck-switch input:checked ~ .ck-switch-texto {
+  color: var(--text-dark);
+}
+
+.ck-switch input:checked ~ .ck-switch-texto::after {
+  content: attr(data-sim);
+}
+
+/* Checklist: botão de localização dentro do campo Local */
+.ck-btn-gps {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 9px;
+  background: rgba(198, 154, 61, 0.14);
+  color: var(--gold-500);
+  cursor: pointer;
+}
+
+.ck-btn-gps .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ck-btn-gps.carregando .icon {
+  animation: ck-gps-girar 1s linear infinite;
+}
+
+@keyframes ck-gps-girar {
+  to { transform: rotate(360deg); }
+}
+
+.ck-local-status {
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2e9e5b;
+}
+
+/* ================= Checklist: detalhe, assinatura e PDF ================= */
+
+#ckDetalheArea {
+  --campo-altura: 42px;
+  --campo-raio: 12px;
+  --campo-borda: #dfe5ee;
+  --campo-sombra: 0 1px 2px rgba(10, 24, 48, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#ckDetalheArea .f-caixa input,
+#ckDetalheArea .f-caixa textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--text-dark);
+  font-family: inherit;
+}
+
+#ckDetalheArea .f-caixa textarea {
+  resize: none;
+}
+
+#ckDetalheArea .f-caixa input:focus,
+#ckDetalheArea .f-caixa textarea:focus {
+  outline: none;
+}
+
+.ck-det-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ck-det-voltar {
+  border: none;
+  background: none;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy-800);
+  cursor: pointer;
+}
+
+/* Selo de status (lista e detalhe) */
+.ck-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ck-status.pendente {
+  background: #eef1f6;
+  color: var(--text-muted);
+}
+
+.ck-status.assinado {
+  background: #e3f4ea;
+  color: #23784a;
+}
+
+.ck-status.sem-assinatura {
+  background: #fdeedd;
+  color: #a85510;
+}
+
+/* Quadro de assinatura */
+.ck-pad-wrap {
+  position: relative;
+  height: 170px;
+  background: var(--bg-white);
+  border: 1.5px dashed #b9c3d1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ck-pad {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* assinar não rola a página */
+  cursor: crosshair;
+}
+
+.ck-pad-linha {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 34px;
+  padding-top: 4px;
+  border-top: 1.5px solid #c3ccd9;
+  font-size: 11px;
+  color: #9aa6b6;
+  pointer-events: none;
+}
+
+.ck-pad-limpar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-white);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ck-link {
+  align-self: center;
+  border: none;
+  background: none;
+  padding: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #a85510;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ck-sem-ass {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #fff8f0;
+  border: 1.5px solid #f3d5b5;
+  border-radius: 12px;
+}
+
+.ck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ck-chips input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ck-chips span {
+  display: inline-block;
+  padding: 8px 12px;
+  background: var(--bg-white);
+  border: 1.5px solid #e6d3bf;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ck-chips input:checked + span {
+  background: #a85510;
+  border-color: #a85510;
+  color: #fff;
+}
+
+.ck-btn-aviso {
+  border-color: #d98a3d;
+  color: #a85510;
+}
+
+.ck-det-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ck-det-acoes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  min-height: 46px;
+}
+
+.ck-det-acoes #ckBtnEditar.confirmando {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Card da lista: número do laudo + status */
+.ck-card-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.ck-card-numero {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--gold-500);
+}
+
+/* Config: assinatura do motorista */
+.config-ajuda {
+  margin: -4px 0 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.ck-ass-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ck-ass-preview img {
+  height: 90px;
+  object-fit: contain;
+  background: var(--bg-white);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+#motoristaAssPadBox {
+  margin-bottom: 8px;
+}
+
+/* ================= Checklist: laudo exibido como documento =================
+   Mesma estrutura do PDF: cabeçalho da empresa, seções com filete dourado,
+   campos em grade, registro fotográfico e linhas de assinatura. */
+
+.ck-doc {
+  background: #fff;
+  border: 1px solid #dfe5ee;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(10, 24, 48, 0.10);
+  overflow: hidden;
+  color: var(--text-dark);
+}
+
+.ck-doc-cab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--navy-900);
+  border-bottom: 2px solid var(--gold-500);
+  color: #fff;
+}
+
+.ck-doc-cab img {
+  flex: 0 0 auto;
+  height: 46px;
+}
+
+.ck-doc-empresa {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.ck-doc-empresa strong {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ck-doc-empresa span {
+  font-size: 9.5px;
+  color: var(--text-on-dark-muted);
+}
+
+.ck-doc-num {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+}
+
+.ck-doc-num span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-on-dark-muted);
+}
+
+.ck-doc-num strong {
+  font-size: 20px;
+  color: var(--gold-400);
+}
+
+.ck-doc-corpo {
+  padding: 14px 14px 18px;
+}
+
+.ck-doc-titulo {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--navy-900);
+}
+
+.ck-doc-corpo h2 {
+  margin: 12px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--gold-500);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-900);
+}
+
+.ck-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.ck-doc-campo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-doc-campo.c2 { grid-column: span 2; }
+.ck-doc-campo.c3 { grid-column: span 3; }
+.ck-doc-campo.c4 { grid-column: span 4; }
+.ck-doc-campo.c6 { grid-column: span 6; }
+
+.ck-doc-campo > span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ck-doc-campo > strong {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.ck-doc-checks {
+  display: flex;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.ck-doc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.ck-doc-check::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border: 1.2px solid var(--navy-900);
+  border-radius: 2px;
+}
+
+.ck-doc-check.marcado {
+  font-weight: 700;
+}
+
+.ck-doc-check.marcado::before {
+  background: var(--navy-900);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.ck-doc-texto {
+  margin: 0;
+  font-size: 13px;
+}
+
+.ck-doc-fotos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ck-doc-fotos figure {
+  margin: 0;
+}
+
+.ck-doc-fotos figure > div {
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  background: #eef1f6 center / cover no-repeat;
+}
+
+.ck-doc-fotos figcaption {
+  margin-top: 2px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ck-doc-declaracao {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  font-style: italic;
+}
+
+.ck-doc-assinaturas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.ck-doc-ass {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ck-doc-ass-area {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 56px;
+}
+
+.ck-doc-ass-area img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ck-doc-ass-vazia {
+  font-size: 11px;
+  font-style: italic;
+  color: #9aa6b6;
+}
+
+.ck-doc-ass-recusa {
+  justify-content: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #a85510;
+}
+
+.ck-doc-ass-recusa em {
+  font-weight: 400;
+  color: var(--text-dark);
+}
+
+.ck-doc-ass-linha {
+  height: 1px;
+  margin: 3px 0 4px;
+  background: var(--text-dark);
+}
+
+.ck-doc-ass strong {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.ck-doc-ass > span {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ck-doc-ass small {
+  margin-top: 2px;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* Bloco de coleta da assinatura (abaixo do documento) */
+.ck-assinar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 14px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--line);
+  border-top: 3px solid var(--gold-500);
+  border-radius: 12px;
+}
+
+.ck-assinar-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.ck-assinar-texto {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
 }

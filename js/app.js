@@ -249,6 +249,11 @@
     toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2200);
   }
 
+  // Expõe o toast para outros módulos (ex.: checklist.js)
+  // obterLogoBytes / compartilharOuBaixarArquivo / baixarArquivo são function declarations
+  // deste mesmo escopo, então já existem aqui (hoisting).
+  window.GuinchoApp = { mostrarToast, obterLogoBytes, compartilharOuBaixarArquivo, baixarArquivo };
+
   // ---------- Navegação entre telas ----------
 
   const views = {
@@ -256,7 +261,7 @@
     lista: document.getElementById('view-lista'),
     dashboard: document.getElementById('view-dashboard'),
     relatorio: document.getElementById('view-relatorio'),
-    clientes: document.getElementById('view-clientes'),
+    checklist: document.getElementById('view-checklist'),
     config: document.getElementById('view-config'),
   };
   const tabButtons = document.querySelectorAll('.tab-btn');
@@ -267,8 +272,12 @@
     if (nome === 'lista') { popularFiltroCliente(seguradoraLista); renderLista(); }
     if (nome === 'dashboard') renderDashboard();
     if (nome === 'relatorio') { renderFiltroClienteRelatorio(); renderRelatorio(); }
-    if (nome === 'clientes') renderListaClientes();
-    if (nome === 'config') carregarFormConfig();
+    if (nome === 'config') {
+      carregarFormConfig();
+      renderListaClientes();
+      if (window.GuinchoChecklist) window.GuinchoChecklist.aoAbrirConfig();
+    }
+    if (nome === 'checklist' && window.GuinchoChecklist) window.GuinchoChecklist.aoAbrir();
     if (nome === 'nova' && !inputEditingId.value) {
       inputDataRegistro.value = agoraParaDataInput();
       inputHoraRegistro.value = agoraParaHoraInput();

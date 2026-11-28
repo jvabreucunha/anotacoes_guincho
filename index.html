@@ -31,6 +31,10 @@
     <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></symbol>
     <symbol id="icon-note" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></symbol>
     <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><polyline points="9 14 11 16 15 12"></polyline></symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></symbol>
+    <symbol id="icon-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5z"></path><circle cx="7.5" cy="17.5" r="1.5"></circle><circle cx="16.5" cy="17.5" r="1.5"></circle><line x1="5" y1="12" x2="19" y2="12"></line></symbol>
+    <symbol id="icon-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><line x1="12" y1="1" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="23"></line><line x1="1" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="23" y2="12"></line></symbol>
   </defs>
 </svg>
 
@@ -44,31 +48,30 @@
     <input type="hidden" id="editingId" value="">
     <input type="hidden" id="horaRegistro" value="">
 
-    <div class="f-grid f-grid-60">
-      <label class="f-campo">
-        <span class="f-rotulo">Cliente</span>
-        <span class="f-caixa">
-          <svg class="f-icone"><use href="#icon-user"></use></svg>
-          <select id="clienteSelect" required>
-            <option value="">Selecione...</option>
-            <option value="__novo__">+ Novo cliente</option>
-          </select>
-        </span>
-      </label>
-      <label class="f-campo">
-        <span class="f-rotulo">Protocolo</span>
-        <span class="f-caixa">
-          <svg class="f-icone"><use href="#icon-hash"></use></svg>
-          <input type="text" id="numeroProtocolo" placeholder="Nº">
-        </span>
-      </label>
-    </div>
+    <label class="f-campo">
+      <span class="f-rotulo">Cliente</span>
+      <span class="f-caixa">
+        <svg class="f-icone"><use href="#icon-user"></use></svg>
+        <select id="clienteSelect" required>
+          <option value="">Selecione...</option>
+          <option value="__novo__">+ Novo cliente</option>
+        </select>
+      </span>
+    </label>
 
     <label class="f-campo" id="linhaNovoCliente" hidden>
       <span class="f-rotulo">Nome do novo cliente</span>
       <span class="f-caixa">
         <svg class="f-icone"><use href="#icon-user"></use></svg>
         <input type="text" id="clienteNomeNovo" placeholder="Digite o nome do cliente">
+      </span>
+    </label>
+
+    <label class="f-campo">
+      <span class="f-rotulo">Protocolo</span>
+      <span class="f-caixa">
+        <svg class="f-icone"><use href="#icon-hash"></use></svg>
+        <input type="text" id="numeroProtocolo" placeholder="Nº">
       </span>
     </label>
 
@@ -273,16 +276,275 @@
   <p id="dashboardVazio" class="vazio" hidden>Nenhum serviço no período selecionado.</p>
 </main>
 
-<main id="view-clientes" class="view" hidden>
-  <form id="form-cliente" class="row-seguradora">
-    <label class="field field-grow">
-      <span>Nome do cliente</span>
-      <input type="text" id="novoClienteNome" placeholder="Digite o nome" required>
+<main id="view-checklist" class="view" hidden>
+  <div id="checklistListaArea">
+    <button type="button" class="btn-primary" id="btnNovoChecklist">+ Novo checklist</button>
+    <div id="listaChecklists" class="lista-registros"></div>
+    <p id="checklistsVazio" class="vazio" hidden>Nenhum checklist registrado ainda.</p>
+  </div>
+
+  <form id="form-checklist" autocomplete="off" novalidate hidden>
+    <input type="hidden" id="ckEditingId" value="">
+
+    <h2 class="ck-secao">Condutor</h2>
+
+    <div class="ck-grid-3">
+      <label class="f-campo ck-col-2" data-ck-campo="nome">
+        <span class="f-rotulo">Nome *</span>
+        <span class="f-caixa">
+          <svg class="f-icone"><use href="#icon-user"></use></svg>
+          <input type="text" id="ckNome" placeholder="Nome do condutor">
+        </span>
+      </label>
+      <label class="f-campo">
+        <span class="f-rotulo">Proprietário</span>
+        <span class="ck-switch">
+          <input type="checkbox" id="ckProprietario" checked>
+          <span class="switch-trilho"><span class="switch-bolinha"></span></span>
+          <span class="ck-switch-texto" data-sim="Sim" data-nao="Não"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="f-grid">
+      <label class="f-campo" data-ck-campo="cpf">
+        <span class="f-rotulo">CPF</span>
+        <span class="f-caixa">
+          <input type="text" id="ckCpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14">
+        </span>
+      </label>
+      <label class="f-campo">
+        <span class="f-rotulo">Solicitante</span>
+        <span class="f-caixa">
+          <input type="text" id="ckSolicitante" placeholder="Quem pediu">
+        </span>
+      </label>
+    </div>
+
+    <label class="f-campo" id="ckLinhaRelacaoOutros" hidden>
+      <span class="f-caixa">
+        <svg class="f-icone"><use href="#icon-note"></use></svg>
+        <input type="text" id="ckRelacaoOutros" placeholder="Relação: filho, motorista, locatário...">
+      </span>
     </label>
-    <button type="submit" class="btn-add">Adicionar</button>
+
+    <h2 class="ck-secao">Veículo</h2>
+
+    <div class="ck-grid-3">
+      <label class="f-campo ck-col-2" data-ck-campo="placa">
+        <span class="f-rotulo">Placa *</span>
+        <span class="placa-mercosul">
+          <span class="placa-faixa">BRASIL</span>
+          <input type="text" id="ckPlaca" class="uppercase" placeholder="ABC1D23" maxlength="8">
+        </span>
+      </label>
+      <label class="f-campo" data-ck-campo="ano">
+        <span class="f-rotulo">Ano</span>
+        <span class="f-caixa">
+          <input type="text" id="ckAno" inputmode="numeric" placeholder="2018" maxlength="4">
+        </span>
+      </label>
+    </div>
+
+    <div class="ck-grid-3">
+      <label class="f-campo">
+        <span class="f-rotulo">Marca</span>
+        <span class="f-caixa">
+          <input type="text" id="ckMarca" placeholder="Fiat">
+        </span>
+      </label>
+      <label class="f-campo">
+        <span class="f-rotulo">Modelo</span>
+        <span class="f-caixa">
+          <input type="text" id="ckModelo" placeholder="Uno">
+        </span>
+      </label>
+      <label class="f-campo">
+        <span class="f-rotulo">Cor</span>
+        <span class="f-caixa">
+          <input type="text" id="ckCor" placeholder="Prata">
+        </span>
+      </label>
+    </div>
+
+    <div class="f-grid ck-grid-comb-pneus">
+      <div class="f-campo ck-campo-medidor" data-ck-campo="combustivel">
+        <span class="f-rotulo">Combustível <b class="ck-medidor-valor" id="ckMedidorValor">50%</b></span>
+        <div class="ck-medidor">
+          <input type="hidden" id="ckCombustivel" value="50">
+          <svg id="ckMedidor" viewBox="12 16 176 100" role="slider" tabindex="0"
+               aria-label="Nível de combustível em porcentagem" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50%">
+            <path class="ck-medidor-arco" d="M22 105 A78 78 0 0 1 178 105"></path>
+            <path class="ck-medidor-nivel" id="ckMedidorNivel" d="M22 105 A78 78 0 0 1 178 105" pathLength="100"></path>
+            <g class="ck-medidor-marcas">
+              <line x1="22" y1="105" x2="36" y2="105"></line>
+              <line x1="44.85" y1="49.85" x2="54.75" y2="59.75"></line>
+              <line x1="100" y1="27" x2="100" y2="41"></line>
+              <line x1="155.15" y1="49.85" x2="145.25" y2="59.75"></line>
+              <line x1="178" y1="105" x2="164" y2="105"></line>
+            </g>
+            <g class="ck-medidor-textos">
+              <text x="46" y="98" class="ck-medidor-r">R</text>
+              <text x="66" y="78">¼</text>
+              <text x="100" y="60">½</text>
+              <text x="134" y="78">¾</text>
+              <text x="154" y="98">C</text>
+            </g>
+            <g class="ck-medidor-ponteiro" id="ckPonteiro">
+              <polygon points="100,34 103.5,105 96.5,105"></polygon>
+            </g>
+            <circle cx="100" cy="105" r="7" class="ck-medidor-eixo"></circle>
+          </svg>
+        </div>
+      </div>
+
+      <div class="f-campo" data-ck-campo="pneus">
+        <span class="f-rotulo">Pneus *</span>
+        <div class="ck-lista-opcoes">
+          <label><input type="radio" name="ckPneus" value="novos"><span>Novos</span></label>
+          <label><input type="radio" name="ckPneus" value="bons"><span>Bons</span></label>
+          <label><input type="radio" name="ckPneus" value="ruins"><span>Ruins</span></label>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="ck-secao">Ocorrência</h2>
+
+    <div class="ck-grid-3">
+      <label class="f-campo ck-col-2" data-ck-campo="data">
+        <span class="f-rotulo">Data *</span>
+        <span class="f-caixa">
+          <input type="date" id="ckData">
+        </span>
+      </label>
+      <label class="f-campo" data-ck-campo="hora">
+        <span class="f-rotulo">Hora *</span>
+        <span class="f-caixa">
+          <input type="time" id="ckHora">
+        </span>
+      </label>
+    </div>
+
+    <label class="f-campo">
+      <span class="f-rotulo">Serviço</span>
+      <span class="f-caixa">
+        <svg class="f-icone"><use href="#icon-note"></use></svg>
+        <select id="ckServicoSelect">
+          <option value="">Selecione...</option>
+          <option>Reboque</option>
+          <option>Pane mecânica</option>
+          <option>Pane elétrica</option>
+          <option>Pane seca</option>
+          <option>Bateria descarregada</option>
+          <option>Troca de pneu</option>
+          <option>Colisão</option>
+          <option>Capotamento</option>
+          <option>Saída de pista</option>
+          <option>Veículo atolado</option>
+          <option>Superaquecimento</option>
+          <option>Chave trancada / perdida</option>
+          <option>Transferência / remoção</option>
+          <option>Veículo recuperado (roubo/furto)</option>
+          <option value="__outro__">Outro...</option>
+        </select>
+      </span>
+    </label>
+    <label class="f-campo" id="ckLinhaServicoOutro" hidden>
+      <span class="f-caixa">
+        <input type="text" id="ckServicoOutro" placeholder="Descreva o serviço" aria-label="Outro serviço">
+      </span>
+    </label>
+
+    <label class="f-campo">
+      <span class="f-rotulo">Local <small id="ckLocalStatus" class="ck-local-status"></small></span>
+      <span class="f-caixa">
+        <svg class="f-icone"><use href="#icon-map-pin"></use></svg>
+        <input type="text" id="ckRua" placeholder="Rua e número">
+        <button type="button" class="ck-btn-gps" id="ckBtnLocalizacao" title="Usar minha localização" aria-label="Usar minha localização">
+          <svg class="icon"><use href="#icon-crosshair"></use></svg>
+        </button>
+      </span>
+    </label>
+
+    <div class="f-grid">
+      <label class="f-campo">
+        <span class="f-caixa">
+          <input type="text" id="ckCidade" placeholder="Cidade" aria-label="Cidade">
+        </span>
+      </label>
+      <label class="f-campo">
+        <span class="f-caixa">
+          <input type="text" id="ckReferencia" placeholder="Ponto de referência" aria-label="Ponto de referência">
+        </span>
+      </label>
+    </div>
+
+    <h2 class="ck-secao">Fotos * <small>5 obrigatórias · ficam salvas neste celular</small></h2>
+    <div class="ck-fotos" id="ckFotos" data-ck-campo="fotos"></div>
+
+    <h2 class="ck-secao">Objetos e pertences</h2>
+    <label class="f-campo">
+      <span class="f-caixa f-caixa-texto">
+        <textarea id="ckPertences" rows="2" placeholder="Objetos deixados no veículo, observações..." aria-label="Objetos e pertences"></textarea>
+      </span>
+    </label>
+
+    <button type="submit" class="btn-primary" id="ckBtnSalvar">Salvar e ir para assinatura</button>
+    <button type="button" class="btn-secondary" id="ckBtnCancelar">Cancelar</button>
   </form>
-  <div id="listaClientes" class="lista-seguradoras"></div>
-  <p id="clientesVazio" class="vazio" hidden>Nenhum cliente cadastrado.</p>
+
+  <!-- Detalhe do checklist: resumo, assinatura do condutor e PDF -->
+  <div id="ckDetalheArea" hidden>
+    <div class="ck-det-topo">
+      <button type="button" class="ck-det-voltar" id="ckDetVoltar" aria-label="Voltar para a lista">‹ Checklists</button>
+      <span class="ck-status" id="ckDetStatus"></span>
+    </div>
+
+    <!-- O laudo como documento (mesmo conteúdo e ordem do PDF) -->
+    <article class="ck-doc" id="ckDoc" aria-label="Laudo preliminar de assistência"></article>
+
+    <!-- Pendente: coletar assinatura -->
+    <section id="ckDetAssinar" class="ck-assinar" hidden>
+      <h2 class="ck-assinar-titulo">Assinatura do condutor</h2>
+      <p class="ck-assinar-texto">Confira as informações do laudo acima. Ao assinar, o condutor declara estar de acordo com os dados e com o estado do veículo registrado nas fotos.</p>
+      <label class="f-campo">
+        <span class="f-rotulo">Nome completo de quem assina</span>
+        <span class="f-caixa">
+          <input type="text" id="ckAssNome" placeholder="Nome completo">
+        </span>
+      </label>
+      <div class="ck-pad-wrap">
+        <canvas id="ckPadCondutor" class="ck-pad"></canvas>
+        <span class="ck-pad-linha" aria-hidden="true">Assinatura do condutor</span>
+        <button type="button" class="ck-pad-limpar" id="ckPadLimpar">Limpar</button>
+      </div>
+      <button type="button" class="btn-primary" id="ckBtnConfirmarAss">Confirmar assinatura</button>
+
+      <button type="button" class="ck-link" id="ckBtnSemAss">Condutor não vai assinar</button>
+      <div id="ckSemAssBox" class="ck-sem-ass" hidden>
+        <span class="f-rotulo">Motivo</span>
+        <div class="ck-chips" id="ckSemAssMotivos">
+          <label><input type="radio" name="ckMotivo" value="Recusou-se a assinar"><span>Recusou-se a assinar</span></label>
+          <label><input type="radio" name="ckMotivo" value="Cliente não estava no local"><span>Não estava no local</span></label>
+          <label><input type="radio" name="ckMotivo" value="Cliente impossibilitado (ferido/socorrido)"><span>Impossibilitado</span></label>
+          <label><input type="radio" name="ckMotivo" value="Veículo abandonado / sem responsável"><span>Veículo abandonado</span></label>
+          <label><input type="radio" name="ckMotivo" value="Outro"><span>Outro</span></label>
+        </div>
+        <label class="f-campo">
+          <span class="f-caixa f-caixa-texto">
+            <textarea id="ckSemAssObs" rows="2" placeholder="Observação (opcional)" aria-label="Observação"></textarea>
+          </span>
+        </label>
+        <button type="button" class="btn-secondary ck-btn-aviso" id="ckBtnConfirmarSemAss">Registrar sem assinatura</button>
+      </div>
+    </section>
+
+    <div class="ck-det-acoes">
+      <button type="button" class="btn-primary" id="ckBtnCompartilharPdf"><svg class="icon"><use href="#icon-share"></use></svg> Compartilhar PDF</button>
+      <button type="button" class="btn-secondary" id="ckBtnVerPdf"><svg class="icon"><use href="#icon-file-text"></use></svg> <span id="ckBtnVerPdfTexto">Ver PDF</span></button>
+      <button type="button" class="btn-secondary" id="ckBtnEditar"><svg class="icon"><use href="#icon-edit"></use></svg> <span id="ckBtnEditarTexto">Editar checklist</span></button>
+    </div>
+  </div>
 </main>
 
 <main id="view-config" class="view" hidden>
@@ -302,6 +564,40 @@
 
     <button type="submit" class="btn-primary" id="btnSalvarConfig">Salvar configurações</button>
   </form>
+
+  <section class="config-secao">
+    <h2 class="config-secao-titulo">Motorista do reboque</h2>
+    <p class="config-ajuda">Nome e assinatura usados automaticamente em todo laudo (PDF) do checklist.</p>
+    <label class="field">
+      <span>Nome do motorista</span>
+      <input type="text" id="motoristaNomeConfig" placeholder="Nome completo">
+    </label>
+    <div id="motoristaAssPreviewBox" class="ck-ass-preview" hidden>
+      <img id="motoristaAssPreview" alt="Assinatura salva do motorista">
+      <button type="button" class="btn-secondary" id="btnRefazerAssMotorista">Refazer assinatura</button>
+    </div>
+    <div id="motoristaAssPadBox">
+      <div class="ck-pad-wrap">
+        <canvas id="ckPadMotorista" class="ck-pad"></canvas>
+        <span class="ck-pad-linha" aria-hidden="true">Assinatura do motorista</span>
+        <button type="button" class="ck-pad-limpar" id="ckPadMotoristaLimpar">Limpar</button>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="btnSalvarMotorista">Salvar motorista</button>
+  </section>
+
+  <section class="config-secao">
+    <h2 class="config-secao-titulo">Clientes</h2>
+    <form id="form-cliente" class="row-seguradora">
+      <label class="field field-grow">
+        <span>Nome do cliente</span>
+        <input type="text" id="novoClienteNome" placeholder="Digite o nome" required>
+      </label>
+      <button type="submit" class="btn-add">Adicionar</button>
+    </form>
+    <div id="listaClientes" class="lista-seguradoras"></div>
+    <p id="clientesVazio" class="vazio" hidden>Nenhum cliente cadastrado.</p>
+  </section>
 </main>
 
 <nav class="tabbar">
@@ -321,9 +617,9 @@
     <span class="tab-icon"><svg class="icon"><use href="#icon-file-text"></use></svg></span>
     <span>Relatório</span>
   </button>
-  <button class="tab-btn" data-view="clientes">
-    <span class="tab-icon"><svg class="icon"><use href="#icon-shield"></use></svg></span>
-    <span>Clientes</span>
+  <button class="tab-btn" data-view="checklist">
+    <span class="tab-icon"><svg class="icon"><use href="#icon-clipboard"></use></svg></span>
+    <span>Checklist</span>
   </button>
   <button class="tab-btn" data-view="config">
     <span class="tab-icon"><svg class="icon"><use href="#icon-settings"></use></svg></span>
@@ -339,5 +635,7 @@
 <script src="js/pdf-export.js"></script>
 <script src="js/maps-config.js"></script>
 <script src="js/app.js"></script>
+<script src="js/assinatura-pad.js"></script>
+<script src="js/checklist.js"></script>
 </body>
 </html>
