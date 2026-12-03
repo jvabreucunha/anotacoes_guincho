@@ -195,7 +195,6 @@
   const inputEditingId = document.getElementById('ckEditingId');
   const inputNome = document.getElementById('ckNome');
   const inputCpf = document.getElementById('ckCpf');
-  const inputSolicitante = document.getElementById('ckSolicitante');
   const linhaRelacaoOutros = document.getElementById('ckLinhaRelacaoOutros');
   const inputRelacaoOutros = document.getElementById('ckRelacaoOutros');
   const inputPlaca = document.getElementById('ckPlaca');
@@ -218,7 +217,8 @@
   const localStatus = document.getElementById('ckLocalStatus');
   const inputRua = document.getElementById('ckRua');
   const inputCidade = document.getElementById('ckCidade');
-  const inputReferencia = document.getElementById('ckReferencia');
+  const inputNumero = document.getElementById('ckNumero');
+  const inputBairro = document.getElementById('ckBairro');
   const inputPertences = document.getElementById('ckPertences');
   const fotosEl = document.getElementById('ckFotos');
   const btnSalvar = document.getElementById('ckBtnSalvar');
@@ -247,7 +247,7 @@
     liberarUrls(urlsPreviewForm);
     fotosEl.innerHTML = POSICOES_FOTO.map(p => `
       <label class="ck-foto" data-chave="${p.chave}">
-        <input type="file" accept="image/*" data-chave="${p.chave}">
+        <input type="file" accept="image/*" capture="environment" data-chave="${p.chave}">
         <svg class="icon"><use href="#icon-camera"></use></svg>
         <span class="ck-foto-rotulo">${p.rotulo}</span>
       </label>
@@ -292,31 +292,32 @@
     if (!arquivo) return;
     const chave = input.dataset.chave;
     const tile = input.closest('.ck-foto');
+    let blob;
     try {
-      const blob = await comprimirFoto(arquivo);
-      const anterior = fotosForm[chave] || {};
-      fotosForm[chave] = { blob, idAnterior: anterior.id || anterior.idAnterior };
-      definirImagemTile(tile, blob);
-      if (POSICOES_FOTO.every(p => fotoPreenchida(p.chave))) fotosEl.classList.remove('ck-erro');
+      blob = await comprimirFoto(arquivo);
     } catch (e) {
       console.error(e);
       toast('Não foi possível usar essa foto.');
+      return;
     }
+    const rotulo = (POSICOES_FOTO.find(p => p.chave === chave) || {}).rotulo || 'Foto';
+    window.EditorFoto.abrir(blob, {
+      titulo: rotulo,
+      aoSalvar: (final) => aplicarFoto(chave, tile, final),
+      aoRefazer: () => input.click(),
+    });
+  }
+
+  function aplicarFoto(chave, tile, blob) {
+    const anterior = fotosForm[chave] || {};
+    fotosForm[chave] = { blob, idAnterior: anterior.id || anterior.idAnterior };
+    if (tile.isConnected) definirImagemTile(tile, blob);
+    if (POSICOES_FOTO.every(p => fotoPreenchida(p.chave))) fotosEl.classList.remove('ck-erro');
   }
 
   function fotoPreenchida(chave) {
     const f = fotosForm[chave];
     return !!(f && (f.id || f.blob));
-  }
-
-  // ---------- Formulário ----------
-
-  // Solicitante acompanha o nome do condutor (na maioria das vezes é a mesma pessoa),
-  // até o usuário digitar outro nome no campo Solicitante.
-  let solicitanteEditado = false;
-
-  function sincronizarSolicitante() {
-    if (!solicitanteEditado) inputSolicitante.value = inputNome.value;
   }
 
 
@@ -406,18 +407,23 @@
   // Usa o Geocoder do Google Maps (já carregado pelo app) e, se ele não estiver disponível
   // ou a chave não permitir, cai para o Nominatim (OpenStreetMap), que é gratuito.
 
-  function montarEnderecoGoogle(resultado) {
-    const pegar = (tipo) => {
-      const c = (resultado.address_components || []).find(comp => comp.types.includes(tipo));
-      return c ? c.long_name : '';
+  // O número não é preenchido pelo GPS (costuma vir errado): o usuário digita no campo Número.
+  function montarEnderecoGoogle(resultados) {
+    // Procura cada informação no resultado mais preciso que a tiver (o 1º às vezes não tem a rua)
+    const pegar = (...tipos) => {
+      for (const r of resultados) {
+        for (const tipo of tipos) {
+          const c = (r.address_components || []).find(comp => comp.types.includes(tipo));
+          if (c) return c.long_name;
+        }
+      }
+      return '';
     };
-    const rua = pegar('route');
-    const numero = pegar('street_number');
-    const bairro = pegar('sublocality_level_1') || pegar('sublocality') || pegar('neighborhood');
-    const cidade = pegar('administrative_area_level_2') || pegar('locality');
-    let linha = rua ? (numero ? `${rua}, ${numero}` : rua) : '';
-    if (bairro) linha = linha ? `${linha} - ${bairro}` : bairro;
-    return { rua: linha, cidade };
+    return {
+      rua: pegar('route'),
+      bairro: pegar('sublocality_level_1', 'sublocality', 'neighborhood'),
+      cidade: pegar('administrative_area_level_2', 'locality'),
+    };
   }
 
   function geocodificarGoogle(lat, lng) {
@@ -425,7 +431,7 @@
       if (!(window.google && google.maps && google.maps.Geocoder)) { reject(new Error('Google indisponível')); return; }
       new google.maps.Geocoder().geocode({ location: { lat, lng }, language: 'pt-BR' }, (resultados, status) => {
         if (status === 'OK' && resultados && resultados.length) {
-          const endereco = montarEnderecoGoogle(resultados[0]);
+          const endereco = montarEnderecoGoogle(resultados);
           if (endereco.rua || endereco.cidade) { resolve(endereco); return; }
         }
         reject(new Error(`Geocoder: ${status}`));
@@ -439,11 +445,11 @@
     if (!resp.ok) throw new Error(`Nominatim: ${resp.status}`);
     const dados = await resp.json();
     const a = dados.address || {};
-    const rua = a.road || a.pedestrian || a.footway || '';
-    const bairro = a.suburb || a.neighbourhood || a.quarter || '';
-    let linha = rua ? (a.house_number ? `${rua}, ${a.house_number}` : rua) : '';
-    if (bairro) linha = linha ? `${linha} - ${bairro}` : bairro;
-    return { rua: linha, cidade: a.city || a.town || a.village || a.municipality || '' };
+    return {
+      rua: a.road || a.pedestrian || a.footway || '',
+      bairro: a.suburb || a.neighbourhood || a.quarter || '',
+      cidade: a.city || a.town || a.village || a.municipality || '',
+    };
   }
 
   function obterPosicao() {
@@ -482,6 +488,7 @@
       }
       if (form.hidden) return; // usuário saiu do formulário enquanto buscava
       if (endereco.rua && (manual || !inputRua.value.trim())) inputRua.value = endereco.rua;
+      if (endereco.bairro && (manual || !inputBairro.value.trim())) inputBairro.value = endereco.bairro;
       if (endereco.cidade && (manual || !inputCidade.value.trim())) inputCidade.value = endereco.cidade;
       localStatus.textContent = '· pela sua localização';
     } catch (e) {
@@ -512,7 +519,6 @@
     inputData.value = hojeInput();
     inputHora.value = agoraHoraInput();
     fotosForm = {};
-    solicitanteEditado = false;
     limparErros();
     atualizarRelacao();
     definirCombustivel(COMBUSTIVEL_PADRAO);
@@ -551,8 +557,6 @@
     inputEditingId.value = c.id;
     inputNome.value = c.condutor.nome || '';
     inputCpf.value = formatarCpf(c.condutor.cpf || '');
-    inputSolicitante.value = c.condutor.solicitante || '';
-    solicitanteEditado = !!inputSolicitante.value && inputSolicitante.value !== inputNome.value;
     inputProprietario.checked = (c.condutor.relacao || 'proprietario') === 'proprietario';
     inputRelacaoOutros.value = c.condutor.relacaoOutros || '';
     inputPlaca.value = c.veiculo.placa || '';
@@ -566,8 +570,9 @@
     inputHora.value = c.ocorrencia.hora || '';
     definirServico(c.ocorrencia.servico || '');
     inputRua.value = c.ocorrencia.rua || '';
+    inputNumero.value = c.ocorrencia.numero || '';
+    inputBairro.value = c.ocorrencia.bairro || '';
     inputCidade.value = c.ocorrencia.cidade || '';
-    inputReferencia.value = c.ocorrencia.referencia || '';
     inputPertences.value = c.pertences || '';
     fotosForm = {};
     Object.entries(c.fotos || {}).forEach(([chave, fotoId]) => { if (fotoId) fotosForm[chave] = { id: fotoId }; });
@@ -648,7 +653,6 @@
         condutor: {
           nome: inputNome.value.trim(),
           cpf: inputCpf.value.replace(/\D/g, ''),
-          solicitante: inputSolicitante.value.trim(),
           relacao: inputProprietario.checked ? 'proprietario' : 'outros',
           relacaoOutros: inputProprietario.checked ? '' : inputRelacaoOutros.value.trim(),
         },
@@ -666,8 +670,9 @@
           hora: inputHora.value,
           servico: valorServico(),
           rua: inputRua.value.trim(),
+          numero: inputNumero.value.trim(),
+          bairro: inputBairro.value.trim(),
           cidade: inputCidade.value.trim(),
-          referencia: inputReferencia.value.trim(),
         },
         pertences: inputPertences.value.trim(),
         fotos,
@@ -716,12 +721,6 @@
     if (campo && campo.dataset.ckCampo !== 'fotos') campo.classList.remove('ck-erro');
   }));
 
-  inputNome.addEventListener('input', sincronizarSolicitante);
-  inputSolicitante.addEventListener('input', () => {
-    // Se apagar o campo ou deixar igual ao nome, volta a acompanhar o nome
-    const v = inputSolicitante.value.trim();
-    solicitanteEditado = v !== '' && v !== inputNome.value.trim();
-  });
   inputCpf.addEventListener('input', () => { inputCpf.value = formatarCpf(inputCpf.value); });
   inputAno.addEventListener('input', () => { inputAno.value = inputAno.value.replace(/\D/g, '').slice(0, 4); });
   inputPlaca.addEventListener('input', () => {
@@ -753,6 +752,12 @@
 
   function numeroLaudo(c) {
     return String(c.numero || 0).padStart(4, '0');
+  }
+
+  // ---------- Endereço da ocorrência ----------
+  // Checklists antigos guardavam "rua, número - bairro" tudo no campo rua.
+  function enderecoLocal(o) {
+    return o.numero ? `${o.rua || ''}, ${o.numero}`.replace(/^, /, 'Nº ') : (o.rua || '');
   }
 
   // ---------- Status da assinatura ----------
@@ -960,10 +965,10 @@
 
         <h2>Condutor do veículo</h2>
         <div class="ck-doc-grid">
-          ${campoDoc('Nome', c.condutor.nome, 4)}
-          ${campoDoc('CPF', c.condutor.cpf ? formatarCpf(c.condutor.cpf) : '', 2)}
-          ${campoDoc('Solicitante', c.condutor.solicitante, 4)}
-          ${campoDoc('Proprietário', proprietario, 2)}
+          ${campoDoc('Nome', c.condutor.nome, 6)}
+          ${campoDoc('CPF', c.condutor.cpf ? formatarCpf(c.condutor.cpf) : '', 3)}
+          ${campoDoc('Proprietário', proprietario, 3)}
+          ${c.condutor.solicitante ? campoDoc('Solicitante', c.condutor.solicitante, 6) : ''}
           ${c.condutor.relacao === 'outros' && c.condutor.relacaoOutros ? campoDoc('Relação com o veículo', c.condutor.relacaoOutros, 6) : ''}
         </div>
 
@@ -982,9 +987,10 @@
         <div class="ck-doc-grid">
           ${campoDoc('Data e hora', `${formatarDataBr(o.data)}${o.hora ? ` ${o.hora}` : ''}`, 3)}
           ${campoDoc('Serviço', o.servico, 3)}
-          ${campoDoc('Local', o.rua, 6)}
+          ${campoDoc('Local', enderecoLocal(o), 6)}
+          ${campoDoc('Bairro', o.bairro, 3)}
           ${campoDoc('Cidade', o.cidade, 3)}
-          ${campoDoc('Ponto de referência', o.referencia, 3)}
+          ${o.referencia ? campoDoc('Ponto de referência', o.referencia, 6) : ''}
         </div>
 
         <h2>Objetos e pertences</h2>
@@ -1168,9 +1174,10 @@
       { label: 'CPF', valor: c.condutor.cpf ? formatarCpf(c.condutor.cpf) : '', fracao: 0.25 },
       { label: 'Proprietário', valor: proprietario, fracao: 0.25 },
     ]];
-    const linha2 = [{ label: 'Solicitante', valor: c.condutor.solicitante, fracao: 0.5 }];
+    const linha2 = [];
+    if (c.condutor.solicitante) linha2.push({ label: 'Solicitante', valor: c.condutor.solicitante, fracao: 0.5 });
     if (c.condutor.relacao === 'outros') linha2.push({ label: 'Relação com o veículo', valor: c.condutor.relacaoOutros, fracao: 0.5 });
-    condutor.push(linha2);
+    if (linha2.length) condutor.push(linha2);
 
     const veiculo = [[
       { label: 'Placa', valor: v.placa, fracao: 0.18 },
@@ -1184,12 +1191,13 @@
         { label: 'Data e hora', valor: `${formatarDataBr(o.data)}${o.hora ? ` ${o.hora}` : ''}`, fracao: 0.5 },
         { label: 'Serviço', valor: o.servico, fracao: 0.5 },
       ],
-      [{ label: 'Local', valor: o.rua, fracao: 1 }],
+      [{ label: 'Local', valor: enderecoLocal(o), fracao: 1 }],
       [
+        { label: 'Bairro', valor: o.bairro, fracao: 0.5 },
         { label: 'Cidade', valor: o.cidade, fracao: 0.5 },
-        { label: 'Ponto de referência', valor: o.referencia, fracao: 0.5 },
       ],
     ];
+    if (o.referencia) ocorrencia.push([{ label: 'Ponto de referência', valor: o.referencia, fracao: 1 }]);
 
     const bytes = await window.PdfExport.gerarBytesLaudo({
       logoBytes: app.obterLogoBytes ? await app.obterLogoBytes() : null,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guincho-cache-v48';
+const CACHE_NAME = 'guincho-cache-v49';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './css/style.css',
   './js/app.js',
   './js/assinatura-pad.js',
+  './js/editor-foto.js',
   './js/checklist.js',
   './js/maps-config.js',
   './js/xlsx-lite.js',

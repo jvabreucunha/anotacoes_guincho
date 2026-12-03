@@ -2586,3 +2586,144 @@ button {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+/* ---------- Editor de foto do checklist (rabiscar sobre a foto) ---------- */
+body.ck-editor-aberto {
+  overflow: hidden;
+}
+
+.ck-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-950);
+  color: #fff;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.ck-editor-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+
+.ck-editor-topo strong {
+  flex: 1;
+  font-size: 16px;
+}
+
+.ck-editor-fechar,
+.ck-editor-refazer,
+.ck-editor-acoes-desenho button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ck-editor-fechar {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.ck-editor-refazer {
+  height: 40px;
+  padding: 0 12px;
+}
+
+.ck-editor .icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+}
+
+.ck-editor-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.ck-editor-area canvas {
+  display: block;
+  touch-action: none;
+  border-radius: 6px;
+  background: #000;
+}
+
+.ck-editor-ferramentas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.ck-editor-cores {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ck-editor-cores button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: var(--cor);
+  cursor: pointer;
+}
+
+.ck-editor-cores button.ativo {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--gold-500);
+}
+
+.ck-editor-acoes-desenho {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ck-editor-acoes-desenho button {
+  height: 38px;
+  padding: 0 6px;
+}
+
+.ck-editor-acoes-desenho button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ck-editor-salvar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ck-editor-salvar .btn-primary,
+.ck-editor-salvar .btn-secondary {
+  width: 100%;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.ck-editor-salvar .btn-primary:disabled {
+  opacity: 0.45;
+}
